@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "game_key": "cs2",
+  "game_name": "Counter-Strike 2",
+  "producer_id": "clipline_cs2",
+  "producer_version": "1.0.0",
+  "partial": false,
+  "kinds": {
+    "bomb_defused": {
+      "category": "objective",
+      "label": "Bomb Defused",
+      "glyph": "shield"
+    },
+    "bomb_planted": {
+      "category": "objective",
+      "label": "Bomb Planted",
+      "glyph": "bomb"
+    },
+    "mvp": {
+      "category": "spree",
+      "label": "MVP",
+      "glyph": "star"
+    },
+    "round_start": {
+      "category": "info",
+      "label": "Round Start",
+      "glyph": "round_start"
+    },
+    "round_won": {
+      "category": "info",
+      "label": "Round Won",
+      "glyph": "trophy"
+    }
+  },
+  "markers": [
+    {
+      "id": "round_start-5",
+      "t_s": 1.0,
+      "kind": "round_start",
+      "label_override": "Round 5",
+      "allegiance": "neutral",
+      "importance": 2,
+      "involves_local_player": false
+    },
+    {
+      "id": "bomb_planted-1",
+      "t_s": 1.5,
+      "kind": "bomb_planted",
+      "allegiance": "neutral",
+      "importance": 5,
+      "involves_local_player": false
+    },
+    {
+      "id": "bomb_defused-2",
+      "t_s": 2.0,
+      "kind": "bomb_defused",
+      "allegiance": "neutral",
+      "importance": 7,
+      "involves_local_player": false
+    },
+    {
+      "id": "round_won-3",
+      "t_s": 2.0,
+      "kind": "round_won",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "badges": [
+        "CT"
+      ],
+      "importance": 4,
+      "involves_local_player": true
+    },
+    {
+      "id": "mvp-4",
+      "t_s": 2.0,
+      "kind": "mvp",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "importance": 7,
+      "involves_local_player": true
+    }
+  ],
+  "metadata_groups": [
+    {
+      "kind": "portrait",
+      "title": "LocalPlayer",
+      "subtitle": "CT · Mirage",
+      "stats": [
+        {
+          "label": "Kills",
+          "value": "2"
+        },
+        {
+          "label": "Deaths",
+          "value": "1"
+        },
+        {
+          "label": "Assists",
+          "value": "0"
+        },
+        {
+          "label": "MVPs",
+          "value": "1"
+        },
+        {
+          "label": "Score",
+          "value": "3-2"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Mirage",
+    "subtitle": "LocalPlayer · CT",
+    "stats": [
+      {
+        "label": "K/D/A",
+        "value": "2/1/0"
+      },
+      {
+        "label": "Score",
+        "value": "3-2"
+      }
+    ],
+    "search_text": "de_mirage Mirage LocalPlayer CT 2/1/0"
+  },
+  "facets": [
+    {
+      "key": "map",
+      "label": "Map",
+      "value": "de_mirage",
+      "value_label": "Mirage"
+    }
+  ]
+}

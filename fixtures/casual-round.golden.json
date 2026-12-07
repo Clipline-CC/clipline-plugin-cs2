@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "game_key": "cs2",
+  "game_name": "Counter-Strike 2",
+  "producer_id": "clipline_cs2",
+  "producer_version": "1.0.0",
+  "partial": false,
+  "kinds": {
+    "bomb_planted": {
+      "category": "objective",
+      "label": "Bomb Planted",
+      "glyph": "bomb"
+    },
+    "multikill": {
+      "category": "spree",
+      "label": "Multikill",
+      "glyph": "flame"
+    },
+    "player_assist": {
+      "category": "assist",
+      "label": "Assist",
+      "glyph": "handshake"
+    },
+    "player_death": {
+      "category": "death",
+      "label": "Death",
+      "glyph": "skull"
+    },
+    "player_kill": {
+      "category": "kill",
+      "label": "Kill",
+      "glyph": "crosshair"
+    },
+    "round_lost": {
+      "category": "info",
+      "label": "Round Lost",
+      "glyph": "flag"
+    },
+    "round_start": {
+      "category": "info",
+      "label": "Round Start",
+      "glyph": "round_start"
+    }
+  },
+  "markers": [
+    {
+      "id": "round_start-10",
+      "t_s": 4.0,
+      "kind": "round_start",
+      "label_override": "Round 10",
+      "allegiance": "neutral",
+      "importance": 2,
+      "involves_local_player": false
+    },
+    {
+      "id": "bomb_planted-1",
+      "t_s": 4.5,
+      "kind": "bomb_planted",
+      "allegiance": "neutral",
+      "importance": 5,
+      "involves_local_player": false
+    },
+    {
+      "id": "round_start-11",
+      "t_s": 13.5,
+      "kind": "round_start",
+      "label_override": "Round 11",
+      "allegiance": "neutral",
+      "importance": 2,
+      "involves_local_player": false
+    },
+    {
+      "id": "player_assist-2",
+      "t_s": 29.5,
+      "kind": "player_assist",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "importance": 4,
+      "involves_local_player": true
+    },
+    {
+      "id": "bomb_planted-3",
+      "t_s": 32.5,
+      "kind": "bomb_planted",
+      "allegiance": "neutral",
+      "importance": 5,
+      "involves_local_player": false
+    },
+    {
+      "id": "player_kill-4",
+      "t_s": 34.5,
+      "kind": "player_kill",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "importance": 6,
+      "involves_local_player": true
+    },
+    {
+      "id": "player_kill-5",
+      "t_s": 36.0,
+      "kind": "player_kill",
+      "label_override": "Headshot Kill",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "badges": [
+        "HS"
+      ],
+      "importance": 6,
+      "involves_local_player": true
+    },
+    {
+      "id": "player_kill-6",
+      "t_s": 40.0,
+      "kind": "player_kill",
+      "label_override": "Headshot Kill",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "badges": [
+        "HS"
+      ],
+      "importance": 6,
+      "involves_local_player": true
+    },
+    {
+      "id": "multikill-7",
+      "t_s": 40.0,
+      "kind": "multikill",
+      "label_override": "3K Multikill",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "badges": [
+        "3"
+      ],
+      "importance": 7,
+      "involves_local_player": true
+    },
+    {
+      "id": "round_lost-8",
+      "t_s": 46.5,
+      "kind": "round_lost",
+      "actor": "LocalPlayer",
+      "allegiance": "enemy",
+      "badges": [
+        "T"
+      ],
+      "importance": 3,
+      "involves_local_player": true
+    },
+    {
+      "id": "player_death-9",
+      "t_s": 46.5,
+      "kind": "player_death",
+      "actor": "LocalPlayer",
+      "allegiance": "enemy",
+      "importance": 5,
+      "involves_local_player": true
+    }
+  ],
+  "metadata_groups": [
+    {
+      "kind": "portrait",
+      "title": "LocalPlayer",
+      "subtitle": "CT · Inferno",
+      "stats": [
+        {
+          "label": "Kills",
+          "value": "3"
+        },
+        {
+          "label": "Deaths",
+          "value": "1"
+        },
+        {
+          "label": "Assists",
+          "value": "1"
+        },
+        {
+          "label": "MVPs",
+          "value": "0"
+        },
+        {
+          "label": "Score",
+          "value": "3-8"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Inferno",
+    "subtitle": "LocalPlayer · CT",
+    "stats": [
+      {
+        "label": "K/D/A",
+        "value": "3/1/1"
+      },
+      {
+        "label": "Score",
+        "value": "3-8"
+      }
+    ],
+    "search_text": "de_inferno Inferno LocalPlayer CT 3/1/1"
+  },
+  "facets": [
+    {
+      "key": "map",
+      "label": "Map",
+      "value": "de_inferno",
+      "value_label": "Inferno"
+    }
+  ]
+}

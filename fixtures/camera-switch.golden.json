@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "game_key": "cs2",
+  "game_name": "Counter-Strike 2",
+  "producer_id": "clipline_cs2",
+  "producer_version": "1.0.0",
+  "partial": false,
+  "kinds": {
+    "player_death": {
+      "category": "death",
+      "label": "Death",
+      "glyph": "skull"
+    },
+    "round_start": {
+      "category": "info",
+      "label": "Round Start",
+      "glyph": "round_start"
+    }
+  },
+  "markers": [
+    {
+      "id": "round_start-4",
+      "t_s": 1.0,
+      "kind": "round_start",
+      "label_override": "Round 4",
+      "allegiance": "neutral",
+      "importance": 2,
+      "involves_local_player": false
+    },
+    {
+      "id": "round_start-5",
+      "t_s": 2.0,
+      "kind": "round_start",
+      "label_override": "Round 5",
+      "allegiance": "neutral",
+      "importance": 2,
+      "involves_local_player": false
+    },
+    {
+      "id": "player_death-1",
+      "t_s": 3.0,
+      "kind": "player_death",
+      "actor": "LocalPlayer",
+      "allegiance": "enemy",
+      "importance": 5,
+      "involves_local_player": true
+    }
+  ],
+  "metadata_groups": [
+    {
+      "kind": "portrait",
+      "title": "LocalPlayer",
+      "subtitle": "CT · Nuke",
+      "stats": [
+        {
+          "label": "Kills",
+          "value": "0"
+        },
+        {
+          "label": "Deaths",
+          "value": "0"
+        },
+        {
+          "label": "Assists",
+          "value": "0"
+        },
+        {
+          "label": "MVPs",
+          "value": "0"
+        },
+        {
+          "label": "Score",
+          "value": "2-2"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Nuke",
+    "subtitle": "LocalPlayer · CT",
+    "stats": [
+      {
+        "label": "K/D/A",
+        "value": "0/0/0"
+      },
+      {
+        "label": "Score",
+        "value": "2-2"
+      }
+    ],
+    "search_text": "de_nuke Nuke LocalPlayer CT 0/0/0"
+  },
+  "facets": [
+    {
+      "key": "map",
+      "label": "Map",
+      "value": "de_nuke",
+      "value_label": "Nuke"
+    }
+  ]
+}

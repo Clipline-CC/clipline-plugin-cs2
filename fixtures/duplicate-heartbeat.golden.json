@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "game_key": "cs2",
+  "game_name": "Counter-Strike 2",
+  "producer_id": "clipline_cs2",
+  "producer_version": "1.0.0",
+  "partial": false,
+  "kinds": {
+    "bomb_planted": {
+      "category": "objective",
+      "label": "Bomb Planted",
+      "glyph": "bomb"
+    },
+    "player_kill": {
+      "category": "kill",
+      "label": "Kill",
+      "glyph": "crosshair"
+    },
+    "round_start": {
+      "category": "info",
+      "label": "Round Start",
+      "glyph": "round_start"
+    }
+  },
+  "markers": [
+    {
+      "id": "round_start-3",
+      "t_s": 1.0,
+      "kind": "round_start",
+      "label_override": "Round 3",
+      "allegiance": "neutral",
+      "importance": 2,
+      "involves_local_player": false
+    },
+    {
+      "id": "bomb_planted-1",
+      "t_s": 1.5,
+      "kind": "bomb_planted",
+      "allegiance": "neutral",
+      "importance": 5,
+      "involves_local_player": false
+    },
+    {
+      "id": "player_kill-2",
+      "t_s": 1.5,
+      "kind": "player_kill",
+      "label_override": "Headshot Kill",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "badges": [
+        "HS"
+      ],
+      "importance": 6,
+      "involves_local_player": true
+    }
+  ],
+  "metadata_groups": [
+    {
+      "kind": "portrait",
+      "title": "LocalPlayer",
+      "subtitle": "CT · Inferno",
+      "stats": [
+        {
+          "label": "Kills",
+          "value": "2"
+        },
+        {
+          "label": "Deaths",
+          "value": "0"
+        },
+        {
+          "label": "Assists",
+          "value": "0"
+        },
+        {
+          "label": "MVPs",
+          "value": "0"
+        },
+        {
+          "label": "Score",
+          "value": "1-1"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Inferno",
+    "subtitle": "LocalPlayer · CT",
+    "stats": [
+      {
+        "label": "K/D/A",
+        "value": "2/0/0"
+      },
+      {
+        "label": "Score",
+        "value": "1-1"
+      }
+    ],
+    "search_text": "de_inferno Inferno LocalPlayer CT 2/0/0"
+  },
+  "facets": [
+    {
+      "key": "map",
+      "label": "Map",
+      "value": "de_inferno",
+      "value_label": "Inferno"
+    }
+  ]
+}

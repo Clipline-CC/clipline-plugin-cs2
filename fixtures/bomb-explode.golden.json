@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "game_key": "cs2",
+  "game_name": "Counter-Strike 2",
+  "producer_id": "clipline_cs2",
+  "producer_version": "1.0.0",
+  "partial": false,
+  "kinds": {
+    "bomb_exploded": {
+      "category": "objective",
+      "label": "Bomb Exploded",
+      "glyph": "flame"
+    },
+    "bomb_planted": {
+      "category": "objective",
+      "label": "Bomb Planted",
+      "glyph": "bomb"
+    },
+    "round_start": {
+      "category": "info",
+      "label": "Round Start",
+      "glyph": "round_start"
+    },
+    "round_won": {
+      "category": "info",
+      "label": "Round Won",
+      "glyph": "trophy"
+    }
+  },
+  "markers": [
+    {
+      "id": "round_start-6",
+      "t_s": 1.0,
+      "kind": "round_start",
+      "label_override": "Round 6",
+      "allegiance": "neutral",
+      "importance": 2,
+      "involves_local_player": false
+    },
+    {
+      "id": "bomb_planted-1",
+      "t_s": 1.5,
+      "kind": "bomb_planted",
+      "allegiance": "neutral",
+      "importance": 5,
+      "involves_local_player": false
+    },
+    {
+      "id": "bomb_exploded-2",
+      "t_s": 2.0,
+      "kind": "bomb_exploded",
+      "allegiance": "neutral",
+      "importance": 6,
+      "involves_local_player": false
+    },
+    {
+      "id": "round_won-3",
+      "t_s": 2.0,
+      "kind": "round_won",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "badges": [
+        "T"
+      ],
+      "importance": 4,
+      "involves_local_player": true
+    }
+  ],
+  "metadata_groups": [
+    {
+      "kind": "portrait",
+      "title": "LocalPlayer",
+      "subtitle": "T · Dust II",
+      "stats": [
+        {
+          "label": "Kills",
+          "value": "1"
+        },
+        {
+          "label": "Deaths",
+          "value": "1"
+        },
+        {
+          "label": "Assists",
+          "value": "0"
+        },
+        {
+          "label": "MVPs",
+          "value": "0"
+        },
+        {
+          "label": "Score",
+          "value": "2-4"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Dust II",
+    "subtitle": "LocalPlayer · T",
+    "stats": [
+      {
+        "label": "K/D/A",
+        "value": "1/1/0"
+      },
+      {
+        "label": "Score",
+        "value": "2-4"
+      }
+    ],
+    "search_text": "de_dust2 Dust II LocalPlayer T 1/1/0"
+  },
+  "facets": [
+    {
+      "key": "map",
+      "label": "Map",
+      "value": "de_dust2",
+      "value_label": "Dust II"
+    }
+  ]
+}

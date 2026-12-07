@@ -1,0 +1,160 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  manifest:
+    name: Manifest & fixtures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate clipline-plugin.json
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          def check(condition, message):
+              if not condition:
+                  errors.append(message)
+
+          raw = (root / "clipline-plugin.json").read_text(encoding="utf-8")
+          check(not raw.startswith("\ufeff"), "clipline-plugin.json must not start with a BOM")
+          manifest = json.loads(raw)
+
+          check(manifest.get("schema_version") == 1, "schema_version must be 1")
+          check(manifest.get("id") == "clipline_cs2", "id must be clipline_cs2")
+          check(manifest.get("version") == "1.0.0", "version must be 1.0.0")
+          check(manifest.get("game_key") == "cs2", "game_key must be cs2")
+          check(manifest.get("game_name") == "Counter-Strike 2", "game_name must be Counter-Strike 2")
+          check(manifest.get("telemetry_source") == "cs2_gsi", "telemetry_source must be cs2_gsi")
+          check(manifest.get("recording_mode") == "replays_only", "recording_mode must be replays_only")
+          check(manifest.get("default_enabled") is False, "default_enabled must be false")
+          check(manifest.get("executable_names") == ["cs2.exe"], "executable_names must be [cs2.exe]")
+          check(manifest.get("remote_image_origins") == [], "remote_image_origins must be empty")
+
+          entry = root / manifest["entry"]
+          check(entry.is_file(), f"entry {manifest['entry']} is missing")
+
+          assets = manifest.get("assets") or {}
+          check(bool(assets), "assets must declare an icon")
+          for key, rel in assets.items():
+              asset = root / rel
+              check(asset.is_file(), f"asset {key} ({rel}) is missing")
+              check(rel.startswith("assets/"), f"asset {key} must live under assets/")
+
+          presentation = manifest.get("presentation") or {}
+          check(presentation.get("event_rail", {}).get("enabled") is True, "event_rail must be enabled")
+          check(
+              [facet.get("key") for facet in presentation.get("search_facets", [])] == ["map"],
+              "search_facets must declare only the map facet",
+          )
+          check(
+              [tab.get("id") for tab in presentation.get("settings_tabs", [])] == ["general"],
+              "settings_tabs must declare only the general tab",
+          )
+          for forbidden in ("on_enable_workflow", "row_notice_provider"):
+              check(forbidden not in presentation, f"presentation must not declare {forbidden}")
+
+          if errors:
+              for error in errors:
+                  print(f"::error::{error}")
+              sys.exit(1)
+          print("clipline-plugin.json is valid")
+          PY
+
+      - name: Validate fixtures and goldens
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          fixtures = sorted(pathlib.Path("fixtures").glob("*.jsonl"))
+          if not fixtures:
+              sys.exit("::error::no .jsonl fixtures found")
+
+          for fixture in fixtures:
+              golden = fixture.with_suffix(".golden.json")
+              if not golden.is_file():
+                  sys.exit(f"::error::missing golden {golden}")
+              lines = [line for line in fixture.read_text(encoding="utf-8").splitlines() if line.strip()]
+              for index, line in enumerate(lines, start=1):
+                  json.loads(line)  # every fixture line must be JSON
+              raw = golden.read_text(encoding="utf-8")
+              if raw.startswith("\ufeff"):
+                  sys.exit(f"::error::{golden} must not start with a BOM")
+              json.loads(raw)  # every golden must be JSON
+              print(f"{fixture.name}: {len(lines)} events, golden ok")
+          PY
+
+  plugin-test:
+    name: clipline-plugin-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Clipline-CC/clipline
+          path: clipline
+
+      # clipline-plugin-test is not on Clipline's default branch yet, so fall
+      # back to develop until the runtime crate lands on main.
+      - name: Pick a Clipline ref that ships clipline-plugin-test
+        working-directory: clipline
+        run: |
+          set -euo pipefail
+          if [ ! -f crates/clipline-plugin-runtime/src/bin/clipline-plugin-test.rs ]; then
+            echo "clipline-plugin-test missing on the default branch; falling back to develop"
+            git fetch --depth 1 origin develop
+            git checkout -B develop FETCH_HEAD
+          fi
+          test -f crates/clipline-plugin-runtime/src/bin/clipline-plugin-test.rs
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: clipline
+
+      - name: Build clipline-plugin-test
+        working-directory: clipline
+        run: cargo build -p clipline-plugin-runtime --bin clipline-plugin-test
+
+      - name: Replay every fixture without --bundled
+        run: |
+          set -euo pipefail
+          bin=clipline/target/debug/clipline-plugin-test
+          for fixture in plugin/fixtures/*.jsonl; do
+            name=$(basename "$fixture" .jsonl)
+            echo "::group::$name"
+            "$bin" plugin "$fixture"
+            "$bin" plugin "$fixture" --golden "plugin/fixtures/$name.golden.json"
+            events=$("$bin" plugin "$fixture" | sed -n 's/.*events: \([0-9]*\)).*/\1/p')
+            if [ "${events:-0}" -gt 5 ]; then
+              "$bin" plugin "$fixture" --respawn-every 5
+            else
+              echo "respawn continuity skipped: $events events <= 5"
+            fi
+            echo "::endgroup::"
+          done

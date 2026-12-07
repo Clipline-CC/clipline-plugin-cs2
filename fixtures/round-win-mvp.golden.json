@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "game_key": "cs2",
+  "game_name": "Counter-Strike 2",
+  "producer_id": "clipline_cs2",
+  "producer_version": "1.0.0",
+  "partial": false,
+  "kinds": {
+    "mvp": {
+      "category": "spree",
+      "label": "MVP",
+      "glyph": "star"
+    },
+    "player_kill": {
+      "category": "kill",
+      "label": "Kill",
+      "glyph": "crosshair"
+    },
+    "round_start": {
+      "category": "info",
+      "label": "Round Start",
+      "glyph": "round_start"
+    },
+    "round_won": {
+      "category": "info",
+      "label": "Round Won",
+      "glyph": "trophy"
+    }
+  },
+  "markers": [
+    {
+      "id": "round_start-8",
+      "t_s": 1.0,
+      "kind": "round_start",
+      "label_override": "Round 8",
+      "allegiance": "neutral",
+      "importance": 2,
+      "involves_local_player": false
+    },
+    {
+      "id": "player_kill-1",
+      "t_s": 1.5,
+      "kind": "player_kill",
+      "label_override": "Headshot Kill",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "badges": [
+        "HS"
+      ],
+      "importance": 6,
+      "involves_local_player": true
+    },
+    {
+      "id": "player_kill-2",
+      "t_s": 1.5,
+      "kind": "player_kill",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "importance": 6,
+      "involves_local_player": true
+    },
+    {
+      "id": "round_won-3",
+      "t_s": 2.0,
+      "kind": "round_won",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "badges": [
+        "CT"
+      ],
+      "importance": 4,
+      "involves_local_player": true
+    },
+    {
+      "id": "mvp-4",
+      "t_s": 2.0,
+      "kind": "mvp",
+      "actor": "LocalPlayer",
+      "allegiance": "friendly",
+      "importance": 7,
+      "involves_local_player": true
+    }
+  ],
+  "metadata_groups": [
+    {
+      "kind": "portrait",
+      "title": "LocalPlayer",
+      "subtitle": "CT · Ancient",
+      "stats": [
+        {
+          "label": "Kills",
+          "value": "6"
+        },
+        {
+          "label": "Deaths",
+          "value": "2"
+        },
+        {
+          "label": "Assists",
+          "value": "1"
+        },
+        {
+          "label": "MVPs",
+          "value": "2"
+        },
+        {
+          "label": "Score",
+          "value": "5-3"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "title": "Ancient",
+    "subtitle": "LocalPlayer · CT",
+    "stats": [
+      {
+        "label": "K/D/A",
+        "value": "6/2/1"
+      },
+      {
+        "label": "Score",
+        "value": "5-3"
+      }
+    ],
+    "search_text": "de_ancient Ancient LocalPlayer CT 6/2/1"
+  },
+  "facets": [
+    {
+      "key": "map",
+      "label": "Map",
+      "value": "de_ancient",
+      "value_label": "Ancient"
+    }
+  ]
+}
