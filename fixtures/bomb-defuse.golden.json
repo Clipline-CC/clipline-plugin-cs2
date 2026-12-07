@@ -3,7 +3,7 @@
   "game_key": "cs2",
   "game_name": "Counter-Strike 2",
   "producer_id": "clipline_cs2",
-  "producer_version": "1.0.0",
+  "producer_version": "1.0.1",
   "partial": false,
   "kinds": {
     "bomb_defused": {

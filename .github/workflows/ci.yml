@@ -41,7 +41,7 @@ jobs:
 
           check(manifest.get("schema_version") == 1, "schema_version must be 1")
           check(manifest.get("id") == "clipline_cs2", "id must be clipline_cs2")
-          check(manifest.get("version") == "1.0.0", "version must be 1.0.0")
+          check(bool(manifest.get("version")), "version must be non-empty")
           check(manifest.get("game_key") == "cs2", "game_key must be cs2")
           check(manifest.get("game_name") == "Counter-Strike 2", "game_name must be Counter-Strike 2")
           check(manifest.get("telemetry_source") == "cs2_gsi", "telemetry_source must be cs2_gsi")
@@ -67,8 +67,8 @@ jobs:
               "search_facets must declare only the map facet",
           )
           check(
-              [tab.get("id") for tab in presentation.get("settings_tabs", [])] == ["general"],
-              "settings_tabs must declare only the general tab",
+              "settings_tabs" not in presentation,
+              "settings_tabs should be omitted so Clipline supplies default General + host CS2 Setup tabs",
           )
           for forbidden in ("on_enable_workflow", "row_notice_provider"):
               check(forbidden not in presentation, f"presentation must not declare {forbidden}")

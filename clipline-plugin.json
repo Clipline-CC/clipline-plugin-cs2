@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "clipline_cs2",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "game_key": "cs2",
   "game_name": "Counter-Strike 2",
   "summary": "Automatic kills, headshots, multikills, bomb events, and round timelines via Valve Game State Integration.",
@@ -25,20 +25,6 @@
         "prefixes": ["map"],
         "chip_label": "Map",
         "hint": "Mirage, Inferno, Dust II, …"
-      }
-    ],
-    "settings_tabs": [
-      {
-        "id": "general",
-        "label": "General",
-        "controls": [
-          {
-            "type": "info_list",
-            "id": "match_details_info",
-            "label": "Match details",
-            "description": "Counter-Strike 2 reports kills, rounds, and bomb events to Clipline through Valve's Game State Integration. The event rail, kill markers, and round intervals appear on your replays automatically; nothing is injected into the game."
-          }
-        ]
       }
     ]
   }
